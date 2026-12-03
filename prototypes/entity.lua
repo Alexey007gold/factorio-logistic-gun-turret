@@ -87,3 +87,4 @@ buffer.circuit_wire_max_distance = chestBuffer.circuit_wire_max_distance
 data:extend{buffer}
 
 --
+-- for k,v in pairs(storage.raw["logistic-container"]["requester-chest"].collision_mask.layers) do game.print(tostring(k)) end

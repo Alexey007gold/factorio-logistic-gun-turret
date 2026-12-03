@@ -15,6 +15,7 @@ function InterfaceClass.New(entity)
 	local self = setmetatable({ }, InterfaceClass)
 
 	entity.request_from_buffers = usrSettings.requestFromBuffers
+	--game.print('Request from buffers set to: ' .. tostring(usrSettings.requestFromBuffers))
 
 	self.entity = entity
 	self.unitNumber = entity.unit_number

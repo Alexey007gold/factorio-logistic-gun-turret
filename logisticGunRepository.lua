@@ -196,6 +196,8 @@ end
 --
 --- return true if entity is to update in requester setup upload / download
 local function IsToUpdate(entity1, entity2, network)
+  --game.print('type ' .. tostring(entity1.turret.entity.type) .. ' ' .. tostring(entity2.turret.entity.type))
+  --game.print('name ' .. tostring(entity1.turret.entity.name) .. ' ' .. tostring(entity2.turret.entity.name))
 	return entity1.turret.entity.type == entity2.turret.entity.type
 	and entity1.turret.entity.name == entity2.turret.entity.name
 	and entity1.interface.unitNumber ~= entity2.interface.unitNumber
@@ -224,8 +226,11 @@ function lgRepository.UploadRequesterSetup(sourceLg)
 			if destLg:IsValid()
 			and IsToUpdate(destLg, sourceLg, network)
 			then
+		--local group = destLg.interface.entity.get_requester_point().get_section(1).group
+ 				--game.print('setup : ' .. ' ' .. serpent.block(requesterSetup[1].group) .. serpent.block(requesterSetup[1].value.name) .. ' to ' .. tostring(destLg.turret.entity.name) .. ' ' .. tostring(group))
 				lib.WriteRequesterSlots(requesterSetup, destLg.interface.entity)
 				destLg.interface.entity.request_from_buffers = sourceLg.interface.entity.request_from_buffers
+		--game.print('Upload request from buffers set to: ' .. tostring(sourceLg.interface.entity.request_from_buffers))
 			end
 		end
 	end
@@ -249,6 +254,7 @@ function lgRepository.DownloadRequesterSetup(destLg)
 		then
 			lib.UpdateRequesterSlots(sourceLg.interface.entity, destLg.interface.entity)
 			destLg.interface.entity.request_from_buffers = sourceLg.interface.entity.request_from_buffers
+			--game.print('Download request from buffers set to: ' .. tostring(sourceLg.interface.entity.request_from_buffers))
 			return
 		end
 	end
